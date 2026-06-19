@@ -1,0 +1,140 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn tokens tuned to the Nunfayya warm/earth palette */
+    --background: 40 43% 97%;        /* cream */
+    --foreground: 30 16% 20%;        /* ink */
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 16% 20%;
+
+    --popover: 40 43% 97%;
+    --popover-foreground: 30 16% 20%;
+
+    --primary: 32 19% 30%;           /* espresso */
+    --primary-foreground: 40 43% 97%;
+
+    --secondary: 38 35% 85%;         /* sand */
+    --secondary-foreground: 32 19% 30%;
+
+    --muted: 38 35% 90%;             /* ivory-ish */
+    --muted-foreground: 30 17% 47%;  /* mocha */
+
+    --accent: 24 36% 80%;            /* rose */
+    --accent-foreground: 32 19% 30%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 40 43% 97%;
+
+    --border: 36 34% 79%;            /* clay */
+    --input: 36 34% 79%;
+    --ring: 30 17% 47%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink font-sans font-light antialiased;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    @apply font-sans text-mocha;
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* seamless marquees */
+  @keyframes scroll-x {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes scroll-y {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  .animate-scroll-x {
+    animation: scroll-x 48s linear infinite;
+  }
+  .animate-scroll-y {
+    animation: scroll-y var(--dur, 28s) linear infinite;
+  }
+  .pause-on-hover:hover .animate-scroll-x,
+  .pause-on-hover:hover .animate-scroll-y {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll-cue {
+    0%,
+    100% {
+      transform: scaleY(0.4);
+      opacity: 0.4;
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      opacity: 1;
+      transform-origin: top;
+    }
+  }
+  .scroll-cue::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 38px;
+    background: rgba(251, 248, 243, 0.6);
+    margin: 0.6rem auto 0;
+    animation: scroll-cue 2s infinite;
+  }
+
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+  }
+}

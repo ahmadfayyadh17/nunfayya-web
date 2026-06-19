@@ -18,21 +18,22 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden text-center text-cream"
+      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden text-center text-cream"
     >
       <div
-        className="absolute inset-0 -z-20 scale-105 bg-cover bg-center"
+        className="absolute inset-0 z-0 scale-105 bg-cover bg-center"
         style={{
+          backgroundColor: "#3A322A",
           backgroundImage:
             "url('https://images.unsplash.com/photo-1594552072238-b8a33785b261?q=80&w=2000&auto=format&fit=crop')",
         }}
         aria-hidden
       />
       <div
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 z-10"
         style={{
           background:
-            "linear-gradient(180deg, rgba(58,50,42,.35) 0%, rgba(58,50,42,.25) 45%, rgba(58,50,42,.55) 100%)",
+            "linear-gradient(180deg, rgba(58,50,42,.45) 0%, rgba(58,50,42,.35) 45%, rgba(58,50,42,.65) 100%)",
         }}
         aria-hidden
       />
@@ -41,12 +42,9 @@ export function Hero() {
         variants={container}
         initial="hidden"
         animate="visible"
-        className="max-w-[760px] px-6"
+        className="relative z-20 max-w-[760px] px-6"
       >
-        <motion.span
-          variants={item}
-          className="eyebrow !text-cream/80"
-        >
+        <motion.span variants={item} className="eyebrow !text-cream/80">
           Bespoke Atelier · Kuala Lumpur
         </motion.span>
         <motion.h1
@@ -77,7 +75,7 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <span className="scroll-cue absolute bottom-8 left-1/2 -translate-x-1/2 text-[0.65rem] uppercase tracking-[0.3em] text-cream/75">
+      <span className="scroll-cue absolute bottom-8 left-1/2 z-20 -translate-x-1/2 text-[0.65rem] uppercase tracking-[0.3em] text-cream/75">
         Scroll
       </span>
     </section>
